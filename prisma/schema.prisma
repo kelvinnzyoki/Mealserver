@@ -679,6 +679,8 @@ model PlatformSettings {
   supportPhone           String?
   supportEmail           String?
   updatedAt              DateTime @updatedAt
+  kitchenOpen Boolean @default(true)
+
 }
 
 // ----------------------------------------------------------------------------
