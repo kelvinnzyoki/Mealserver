@@ -128,3 +128,11 @@ export const sendReceiptHandler = async (req: Request, res: Response, next: Next
     next(err);
   }
 };
+
+export const setKitchenOpenHandler = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    ok(res, await adminService.setKitchenOpen(req.user!.id, req.body.isOpen));
+  } catch (err) {
+    next(err);
+  }
+};
