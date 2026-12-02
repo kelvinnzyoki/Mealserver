@@ -72,7 +72,7 @@ app.get("/health", (_req, res) =>
   })
 );
 
-app.use("/kitchen", kitchenRouter);
+app.use("/api/kitchen", kitchenRouter);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/vendors", vendorRoutes);
