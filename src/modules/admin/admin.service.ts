@@ -197,7 +197,12 @@ export function getPlatformSettings() {
   });
 }
 
-export function updatePlatformSettings(data: Record<string, unknown>) {
+export function updatePlatformSettings(rawData: Record<string, unknown>) {
+  // The settings form sends back the whole settings object it loaded. The
+  // kitchen open/closed switch has its own endpoint, so ignore it here —
+  // otherwise saving a stale form could silently reopen (or close) the kitchen.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { kitchenOpen: _ignored, ...data } = rawData;
   // A generic Record<string, unknown> doesn't structurally match Prisma's
   // specific PlatformSettingsUpdateInput field types — this comes from an
   // admin-only settings form, not arbitrary user input, so the cast is safe.
@@ -206,6 +211,21 @@ export function updatePlatformSettings(data: Record<string, unknown>) {
     update: data as never,
     create: { id: 1, ...data } as never,
   });
+}
+
+// ---------------------------------------------------------------------------
+// Kitchen open / closed switch. While closed, order creation is refused by
+// assertKitchenOpen() (see ../kitchen/kitchen.service).
+// ---------------------------------------------------------------------------
+export async function setKitchenOpen(actorId: string, isOpen: unknown) {
+  if (typeof isOpen !== "boolean") throw AppError.badRequest("isOpen must be true or false");
+  await prisma.platformSettings.upsert({
+    where: { id: 1 },
+    update: { kitchenOpen: isOpen },
+    create: { id: 1, kitchenOpen: isOpen },
+  });
+  logger.info(`Kitchen ${isOpen ? "opened" : "closed"} by admin`, { actorId });
+  return { isOpen };
 }
 
 // ---------------------------------------------------------------------------
@@ -443,4 +463,5 @@ export async function updateOrderStatus(actorId: string, orderId: string, status
   }
 
   return prisma.order.findUniqueOrThrow({ where: { id: orderId } });
-}
+                                                  }
+                                   
