@@ -24,6 +24,7 @@ import zoneRoutes from "./modules/zones/zone.routes";
 import internalRoutes from "./modules/internal/internal.routes";
 import seedRoute from "./modules/admin/seed.route";
 import adminFoodImages from "./modules/admin/adminFoodImages.routes";
+import { kitchenRouter } from "./modules/kitchen/kitchen.routes";
 
 
 
@@ -88,6 +89,7 @@ app.use("/api/subscriptions", subscriptionRoutes);
 app.use("/api/zones", zoneRoutes);
 app.use("/api/internal", internalRoutes);
 app.use("/api/admin", adminFoodImages);
+router.use("/kitchen", kitchenRouter);
 
 
 app.use(notFoundHandler);
