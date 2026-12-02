@@ -19,8 +19,8 @@ import {
   issueRefundHandler,
   sendReceiptHandler,
 } from "./admin.controller";
-import { adminMenuRouter } from "./admin.menu.routes";   
-
+import { adminMenuRouter } from "./admin.menu.routes";
+import { setKitchenOpenHandler } from "./admin.controller";
 
 const router = Router();
 router.use(requireAuth, authorize(Role.ADMIN));
@@ -46,5 +46,6 @@ router.get("/payments", listAllPaymentsHandler);
 
 router.get("/settings", getSettingsHandler);
 router.patch("/settings", updateSettingsHandler);
+router.patch("/kitchen", setKitchenOpenHandler);
 
 export default router;
