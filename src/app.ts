@@ -72,6 +72,7 @@ app.get("/health", (_req, res) =>
   })
 );
 
+app.use("/kitchen", kitchenRouter);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/vendors", vendorRoutes);
@@ -89,7 +90,7 @@ app.use("/api/subscriptions", subscriptionRoutes);
 app.use("/api/zones", zoneRoutes);
 app.use("/api/internal", internalRoutes);
 app.use("/api/admin", adminFoodImages);
-app.use("/kitchen", kitchenRouter);
+
 
 
 app.use(notFoundHandler);
