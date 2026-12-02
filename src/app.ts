@@ -89,7 +89,7 @@ app.use("/api/subscriptions", subscriptionRoutes);
 app.use("/api/zones", zoneRoutes);
 app.use("/api/internal", internalRoutes);
 app.use("/api/admin", adminFoodImages);
-router.use("/kitchen", kitchenRouter);
+app.use("/kitchen", kitchenRouter);
 
 
 app.use(notFoundHandler);
